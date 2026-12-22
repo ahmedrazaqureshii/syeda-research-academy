@@ -148,7 +148,7 @@ function filtered(){
 }
 function render(){
   var list=filtered();
-  $("#resultCount").textContent=list.length+(list.length===1?" conference":" conferences")+" found";
+  $("#resultCount").textContent=list.length+(list.length===1?" conference":" conferences")+" Listed Right Now";
   grid.innerHTML=list.slice(0,state.shown).map(card).join("");
   $("#empty").style.display=list.length?"none":"block";
   $("#loadMore").style.display=list.length>state.shown?"inline-block":"none";

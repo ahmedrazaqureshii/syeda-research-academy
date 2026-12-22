@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin | Syeda's Research Academy</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<script>
+/* ===== SRA CONFIG: paste the Supabase anon (public) key here. Never paste a service role key. ===== */
+window.SRA_CONFIG = {
+  base: "..",
+  supabaseUrl: "https://geiyfgakhlxlcsuzqvoi.supabase.co",
+  supabaseAnonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdlaXlmZ2FraGx4bGNzdXpxdm9pIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc5MzczNDQsImV4cCI6MjExMzUxMzM0NH0.Mr_sH-Ipf6M1Ewu6fs3uCHHzq36HCX34ot3nOWqECd0"
+};
+</script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Lato",system-ui,sans-serif;color:#21242c;background:#f4f6fb}
+a{color:#2b2b8f}.btn{background:#4b4bff;color:#fff;border:0;border-radius:10px;padding:11px 22px;font:inherit;font-weight:900;cursor:pointer}
+.btn:hover{background:#3a3ae8}.btn.ghost{background:#fff;color:#21242c;border:1.5px solid #d6d8ea}
+.btn.danger{background:#d64545}.btn.small{padding:7px 14px;font-size:14px}
+.login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.card{background:#fff;border:1px solid #e3e6f2;border-radius:18px;padding:28px;box-shadow:0 10px 34px rgba(20,24,80,.08)}
+.login .card{width:100%;max-width:420px;text-align:center}
+.login img{width:76px;height:76px;object-fit:contain}
+label{font-weight:900;display:grid;gap:7px;text-align:left;margin:14px 0}
+input,textarea,select{font:inherit;border:1.5px solid #d6d8ea;border-radius:10px;padding:11px 14px;width:100%;background:#fff}
+.layout{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+aside{background:#14161f;color:#c9cbd6;padding:24px 16px}
+aside .brand{display:flex;gap:10px;align-items:center;color:#fff;font-weight:900;margin-bottom:26px}
+aside .brand img{width:42px;height:42px;object-fit:contain}
+aside button{display:block;width:100%;text-align:left;background:none;border:0;color:#c9cbd6;font:inherit;font-weight:700;padding:11px 14px;border-radius:10px;cursor:pointer}
+aside button.active,aside button:hover{background:#23263a;color:#fff}
+main{padding:32px;max-width:1180px;width:100%}
+h1{margin:0 0 6px;font-size:34px}.sub{color:#6b7280;margin:0 0 24px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:24px}
+.stat{background:#fff;border:1px solid #e3e6f2;border-radius:16px;padding:22px}
+.stat b{font-size:34px;display:block}.stat span{color:#6b7280;font-weight:700}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e3e6f2;border-radius:16px;overflow:hidden}
+th,td{padding:13px 16px;text-align:left;border-bottom:1px solid #eceef6;vertical-align:top}
+th{background:#f5f6ff;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#555b6e}
+.section{display:none}.section.active{display:block}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.msg{font-weight:900;color:#2b2b8f;min-height:24px}
+.note{background:#fff8e1;border:1px solid #f0d48a;border-radius:12px;padding:14px 18px;margin-bottom:20px}
+@media(max-width:860px){.layout{grid-template-columns:1fr}aside{display:flex;flex-wrap:wrap;gap:6px}aside .brand{width:100%}aside button{width:auto}.stats{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}main{padding:22px}}
+</style>
+</head>
+<body>
+<div class="login" id="loginView">
+  <div class="card">
+    <img src="../assets/logo.png" alt="Syeda Research Academy logo">
+    <h1 style="font-size:28px">Admin login</h1>
+    <p class="sub">Syeda's Research Academy, Qatar conferences</p>
+    <form id="loginForm">
+      <label>Username or email<input id="loginEmail" type="email" required autocomplete="username" placeholder="ahmedrqureshi04@gmail.com"></label>
+      <label>Password<input id="loginPass" type="password" required autocomplete="current-password"></label>
+      <button class="btn" type="submit" style="width:100%">Log in</button>
+      <p class="msg" id="loginMsg"></p>
+    </form>
+    <p style="color:#6b7280;font-size:14px">Login uses Supabase Auth. Create the admin user in Supabase first, see README.</p>
+  </div>
+</div>
+<div class="layout" id="appView" style="display:none">
+<aside>
+  <div class="brand"><img src="../assets/logo.png" alt=""><span>Syeda's Research Academy</span></div>
+  <button data-sec="dashboard" class="active">Dashboard</button>
+  <button data-sec="conferences">Conferences</button>
+  <button data-sec="pages">Pages</button>
+  <button data-sec="media">Media</button>
+  <button data-sec="navigation">Navigation</button>
+  <button data-sec="settings">Site settings</button>
+  <button data-sec="seo">SEO settings</button>
+  <button data-sec="users">Users</button>
+  <button data-sec="messages">Messages</button>
+  <button data-sec="analytics">Analytics</button>
+  <button id="logoutBtn" style="margin-top:22px">Log out</button>
+  <p style="padding:14px;font-size:13px"><a href="../" style="color:#c9cbd6">View site</a></p>
+</aside>
+<main>
+  <div class="note" id="modeNote" style="display:none"></div>
+  <section class="section active" id="sec-dashboard">
+    <h1>Dashboard</h1><p class="sub">Qatar conferences site overview.</p>
+    <div class="stats">
+      <div class="stat"><b id="statConf">0</b><span>Conferences</span></div>
+      <div class="stat"><b id="statFields">0</b><span>Fields</span></div>
+      <div class="stat"><b id="statPaid">0</b><span>Paid entry listed</span></div>
+      <div class="stat"><b id="statMsgs">0</b><span>Messages</span></div>
+    </div>
+    <div class="card"><h3>Next conferences</h3><div id="nextList"></div></div>
+  </section>
+  <section class="section" id="sec-conferences">
+    <h1>Conferences</h1><p class="sub">Add, edit or delete Qatar conference listings. Changes save to Supabase table conferences_qatar.</p>
+    <p><button class="btn" id="addConfBtn" type="button">Add conference</button></p>
+    <form class="card" id="confForm" style="display:none;margin-bottom:22px">
+      <input type="hidden" id="cf_id">
+      <div class="grid2">
+        <label>Title<input id="cf_title" required></label>
+        <label>Organizer<input id="cf_organizer" required></label>
+        <label>Field<input id="cf_field" required placeholder="Technology"></label>
+        <label>City<input id="cf_city" required value="Doha"></label>
+        <label>Venue<input id="cf_venue" required></label>
+        <label>Format<input id="cf_format" value="In-person"></label>
+        <label>Entry type<select id="cf_entry"><option value="">Not stated</option><option>Paid</option><option>Free</option></select></label>
+        <label>Price note<input id="cf_price" placeholder="Only if verified on official page"></label>
+        <label>Start date<input id="cf_start" type="date" required></label>
+        <label>End date<input id="cf_end" type="date" required></label>
+        <label>Official URL<input id="cf_url" type="url" required></label>
+        <label>Cover image path<input id="cf_cover" value="assets/covers/technology.jpg"></label>
+      </div>
+      <button class="btn" type="submit">Save conference</button>
+      <button class="btn ghost" type="button" id="confCancel">Cancel</button>
+      <p class="msg" id="confMsg"></p>
+    </form>
+    <div style="overflow:auto"><table><thead><tr><th>Conference</th><th>Field</th><th>Dates</th><th>Venue</th><th>Entry</th><th>Actions</th></tr></thead>
+    <tbody id="confRows"></tbody></table></div>
+  </section>
+  <section class="section" id="sec-pages">
+    <h1>Pages</h1><p class="sub">Edit page text. Saved to site_content_qatar and shown on the public site.</p>
+    <form class="card settings-form">
+      <label>About title<input name="aboutTitle"></label>
+      <label>About body<textarea name="aboutBody" rows="7"></textarea></label>
+      <label>Founder name<input name="founderName"></label>
+      <label>Founder title<input name="founderTitle"></label>
+      <label>Founder bio<textarea name="founderBio" rows="7"></textarea></label>
+      <label>Founder LinkedIn URL<input name="founderLinkedin" type="url"></label>
+      <label>Contact body<textarea name="contactBody" rows="4"></textarea></label>
+      <button class="btn" type="submit">Save pages</button><p class="msg"></p>
+    </form>
+  </section>
+  <section class="section" id="sec-media">
+    <h1>Media</h1><p class="sub">Logo, favicon, hero and founder photo live in the assets folder. Founder photo can also be set by URL.</p>
+    <div class="card">
+      <p><img src="../assets/logo.png" alt="Logo" style="width:90px"> <img src="../assets/favicon.png" alt="Favicon" style="width:48px">
+      <img src="../assets/hero.jpg" alt="Hero" style="width:180px;border-radius:12px">
+      <img src="../assets/founder.jpg" alt="Founder" style="width:110px;border-radius:12px"></p>
+      <form class="settings-form">
+        <label>Founder photo URL (leave empty to use assets/founder.jpg)<input name="founderPhotoUrl" type="url"></label>
+        <button class="btn" type="submit">Save media</button><p class="msg"></p>
+      </form>
+    </div>
+  </section>
+  <section class="section" id="sec-navigation">
+    <h1>Navigation</h1><p class="sub">Menu order on all pages: Home, About, Founder, Contact. Labels can be edited here.</p>
+    <form class="card settings-form">
+      <label>Home label<input name="navHome" value="Home"></label>
+      <label>About label<input name="navAbout" value="About"></label>
+      <label>Founder label<input name="navFounder" value="Founder"></label>
+      <label>Contact label<input name="navContact" value="Contact"></label>
+      <button class="btn" type="submit">Save navigation</button><p class="msg"></p>
+    </form>
+  </section>
+  <section class="section" id="sec-settings">
+    <h1>Site settings</h1><p class="sub">Announcement, hero and footer text.</p>
+    <form class="card settings-form">
+      <label>Announcement bar<input name="announcement"></label>
+      <label>Hero title<input name="heroTitle"></label>
+      <label>Hero subtitle<textarea name="heroSub" rows="4"></textarea></label>
+      <label>Footer blurb<textarea name="footerBlurb" rows="3"></textarea></label>
+      <label>Contact email<input name="contactEmail" type="email"></label>
+      <button class="btn" type="submit">Save settings</button><p class="msg"></p>
+    </form>
+  </section>
+  <section class="section" id="sec-seo">
+    <h1>SEO settings</h1><p class="sub">Home page title and meta description. Canonical: https://syeda-research-academy.vercel.app/</p>
+    <form class="card settings-form">
+      <label>SEO title<input name="seoTitle"></label>
+      <label>Meta description<textarea name="seoDescription" rows="3"></textarea></label>
+      <button class="btn" type="submit">Save SEO</button><p class="msg"></p>
+    </form>
+  </section>
+  <section class="section" id="sec-users">
+    <h1>Users</h1><p class="sub">Admin access is controlled in Supabase Auth.</p>
+    <div class="card"><p>Admin email with write access: <b>ahmedrqureshi04@gmail.com</b></p>
+    <p>Create or reset this user in Supabase Dashboard, Authentication, Users. Row level security only allows this email to write conferences, site content and messages. Public visitors can only read listings and send a contact message.</p></div>
+  </section>
+  <section class="section" id="sec-messages">
+    <h1>Messages</h1><p class="sub">Contact form messages from messages_qatar.</p>
+    <div style="overflow:auto"><table><thead><tr><th>From</th><th>Subject</th><th>Message</th><th>Date</th><th>Actions</th></tr></thead>
+    <tbody id="msgRows"></tbody></table></div>
+  </section>
+  <section class="section" id="sec-analytics">
+    <h1>Analytics</h1><p class="sub">Real counts from the current listings. No fake traffic numbers.</p>
+    <div class="card" id="analyticsBox"></div>
+  </section>
+</main>
+</div>
+<script>
+(function(){
+"use strict";
+var CFG=window.SRA_CONFIG||{};
+var ready=CFG.supabaseUrl&&CFG.supabaseAnonKey&&CFG.supabaseAnonKey.indexOf("PASTE_")!==0;
+var token=sessionStorage.getItem("sra_token")||"";
+var confs=[],settings={};
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function headers(json){var h={apikey:CFG.supabaseAnonKey,Authorization:"Bearer "+(token||CFG.supabaseAnonKey)};
+  if(json)h["Content-Type"]="application/json";return h}
+function api(path,opts){opts=opts||{};var base=headers(!!opts.body);
+  opts.headers=Object.assign(base,opts.headers||{});
+  return fetch(CFG.supabaseUrl+"/rest/v1/"+path,opts).then(function(r){
+    if(!r.ok)return r.text().then(function(t){throw new Error(t||r.status)});
+    return r.status===204?null:r.json().catch(function(){return null})});}
+function showApp(){
+  $("#loginView").style.display="none";$("#appView").style.display="grid";
+  if(!ready){var n=$("#modeNote");n.style.display="block";
+    n.textContent="Supabase anon key is not pasted yet, so the dashboard is in preview mode with the 14 seeded listings from conferences.json. Paste the anon key in the config block and run supabase-setup.sql to enable saving.";}
+  loadAll();
+}
+$("#loginForm").addEventListener("submit",function(e){
+  e.preventDefault();var msg=$("#loginMsg");
+  if(!ready){msg.textContent="Preview mode: anon key not pasted yet, opening dashboard with seeded data.";showApp();return}
+  fetch(CFG.supabaseUrl+"/auth/v1/token?grant_type=password",{method:"POST",
+    headers:{apikey:CFG.supabaseAnonKey,"Content-Type":"application/json"},
+    body:JSON.stringify({email:$("#loginEmail").value,password:$("#loginPass").value})})
+  .then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error_description||d.msg||"Login failed");return d})})
+  .then(function(d){token=d.access_token;sessionStorage.setItem("sra_token",token);showApp()})
+  .catch(function(err){msg.textContent=err.message});
+});
+$("#logoutBtn").addEventListener("click",function(){token="";sessionStorage.removeItem("sra_token");location.reload()});
+$$("aside button[data-sec]").forEach(function(b){b.addEventListener("click",function(){
+  $$("aside button").forEach(function(x){x.classList.remove("active")});b.classList.add("active");
+  $$(".section").forEach(function(s){s.classList.remove("active")});
+  $("#sec-"+b.getAttribute("data-sec")).classList.add("active");
+})});
+function normalize(r){return{id:r.id,title:r.title,organizer:r.organizer,field:r.field,city:r.city,venue:r.venue,
+  format:r.format,entryType:r.entry_type,priceNote:r.price_note,startDate:r.start_date,endDate:r.end_date,
+  url:r.url,cover:r.cover,addedAt:r.added_at}}
+function render(){
+  $("#statConf").textContent=confs.length;
+  var fields={};confs.forEach(function(c){fields[c.field]=(fields[c.field]||0)+1});
+  $("#statFields").textContent=Object.keys(fields).length;
+  $("#statPaid").textContent=confs.filter(function(c){return c.entryType==="Paid"}).length;
+  $("#nextList").innerHTML=confs.slice(0,5).map(function(c){
+    return "<p><b>"+esc(c.title)+"</b><br><span style='color:#6b7280'>"+esc(c.startDate)+" · "+esc(c.venue)+"</span></p>"}).join("");
+  $("#confRows").innerHTML=confs.map(function(c){
+    return "<tr><td><b>"+esc(c.title)+"</b><br><span style='color:#6b7280'>"+esc(c.organizer)+"</span></td><td>"+esc(c.field)+
+    "</td><td>"+esc(c.startDate)+"<br>"+esc(c.endDate)+"</td><td>"+esc(c.venue)+"</td><td>"+esc(c.entryType||"Not stated")+
+    '</td><td><button class="btn ghost small" data-edit="'+c.id+'">Edit</button> <button class="btn danger small" data-del="'+c.id+'">Delete</button></td></tr>'}).join("");
+  $$("[data-edit]").forEach(function(b){b.addEventListener("click",function(){editConf(+b.getAttribute("data-edit"))})});
+  $$("[data-del]").forEach(function(b){b.addEventListener("click",function(){delConf(+b.getAttribute("data-del"))})});
+  $("#analyticsBox").innerHTML=Object.keys(fields).sort().map(function(f){
+    return "<p><b>"+esc(f)+"</b>: "+fields[f]+" conferences</p>"}).join("")+
+    "<p>Total verified Qatar conferences: <b>"+confs.length+"</b></p>";
+}
+function loadAll(){
+  var done=function(){render();fillSettings();loadMessages()};
+  if(ready){
+    api("conferences_qatar?select=*&order=start_date.asc").then(function(rows){
+      if(rows&&rows.length){confs=rows.map(normalize);done()}
+      else fetch("../conferences.json").then(function(r){return r.json()}).then(function(d){confs=d;done()});
+    }).catch(function(){fetch("../conferences.json").then(function(r){return r.json()}).then(function(d){confs=d;done()})});
+    api("site_content_qatar?select=key,value").then(function(rows){
+      (rows||[]).forEach(function(r){settings[r.key]=typeof r.value==="string"?r.value:(r.value&&r.value.text)||""});
+      fillSettings();
+    }).catch(function(){});
+  }else{
+    fetch("../conferences.json").then(function(r){return r.json()}).then(function(d){confs=d;done()});
+  }
+}
+function fillSettings(){
+  $$(".settings-form input,.settings-form textarea").forEach(function(el){
+    if(settings[el.name]!=null&&settings[el.name]!=="")el.value=settings[el.name];});
+}
+$$(".settings-form").forEach(function(form){form.addEventListener("submit",function(e){
+  e.preventDefault();var msg=form.querySelector(".msg");
+  var rows=$$("input,textarea",form).map(function(el){return{key:el.name,value:el.value}});
+  rows.forEach(function(r){settings[r.key]=r.value});
+  if(!ready||!token){msg.textContent="Preview mode: paste the anon key and log in to save to Supabase.";return}
+  api("site_content_qatar",{method:"POST",headers:{Prefer:"resolution=merge-duplicates"},
+    body:JSON.stringify(rows)})
+    .then(function(){msg.textContent="Saved."})
+    .catch(function(err){msg.textContent="Save failed: "+err.message});
+})});
+function editConf(id){
+  var c=confs.filter(function(x){return x.id===id})[0];if(!c)return;
+  $("#confForm").style.display="block";
+  $("#cf_id").value=c.id;$("#cf_title").value=c.title;$("#cf_organizer").value=c.organizer;
+  $("#cf_field").value=c.field;$("#cf_city").value=c.city;$("#cf_venue").value=c.venue;
+  $("#cf_format").value=c.format||"In-person";$("#cf_entry").value=c.entryType||"";
+  $("#cf_price").value=c.priceNote||"";$("#cf_start").value=c.startDate;$("#cf_end").value=c.endDate;
+  $("#cf_url").value=c.url;$("#cf_cover").value=c.cover||"assets/covers/technology.jpg";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function delConf(id){
+  if(!confirm("Delete this conference listing?"))return;
+  if(!ready||!token){confs=confs.filter(function(c){return c.id!==id});render();return}
+  api("conferences_qatar?id=eq."+id,{method:"DELETE",headers:{Prefer:"return=minimal"}})
+    .then(function(){confs=confs.filter(function(c){return c.id!==id});render()})
+    .catch(function(err){alert("Delete failed: "+err.message)});
+}
+$("#addConfBtn").addEventListener("click",function(){$("#confForm").reset();$("#cf_id").value="";
+  $("#cf_city").value="Doha";$("#cf_format").value="In-person";$("#cf_cover").value="assets/covers/technology.jpg";
+  $("#confForm").style.display="block"});
+$("#confCancel").addEventListener("click",function(){$("#confForm").style.display="none"});
+$("#confForm").addEventListener("submit",function(e){
+  e.preventDefault();var msg=$("#confMsg");
+  var row={title:$("#cf_title").value,organizer:$("#cf_organizer").value,field:$("#cf_field").value,
+    city:$("#cf_city").value,venue:$("#cf_venue").value,format:$("#cf_format").value,
+    entry_type:$("#cf_entry").value||null,price_note:$("#cf_price").value||null,
+    start_date:$("#cf_start").value,end_date:$("#cf_end").value,url:$("#cf_url").value,
+    cover:$("#cf_cover").value,source:"manual"};
+  var id=$("#cf_id").value;
+  if(!ready||!token){msg.textContent="Preview mode: paste the anon key and log in to save to Supabase.";return}
+  var p=id?api("conferences_qatar?id=eq."+id,{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify(row)})
+         :api("conferences_qatar",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify(row)});
+  p.then(function(){msg.textContent="Saved.";$("#confForm").style.display="none";loadAll()})
+   .catch(function(err){msg.textContent="Save failed: "+err.message});
+});
+function loadMessages(){
+  if(!ready||!token){$("#msgRows").innerHTML='<tr><td colspan="5">Log in with Supabase configured to see messages.</td></tr>';return}
+  api("messages_qatar?select=*&order=created_at.desc").then(function(rows){
+    $("#statMsgs").textContent=(rows||[]).length;
+    $("#msgRows").innerHTML=(rows||[]).map(function(m){
+      return "<tr><td><b>"+esc(m.name)+"</b><br>"+esc(m.email)+"</td><td>"+esc(m.subject)+"</td><td>"+esc(m.message)+
+      "</td><td>"+esc((m.created_at||"").slice(0,10))+'</td><td><button class="btn danger small" data-msgdel="'+m.id+'">Delete</button></td></tr>'}).join("")||
+      '<tr><td colspan="5">No messages yet.</td></tr>';
+    $$("[data-msgdel]").forEach(function(b){b.addEventListener("click",function(){
+      api("messages_qatar?id=eq."+b.getAttribute("data-msgdel"),{method:"DELETE",headers:{Prefer:"return=minimal"}})
+        .then(loadMessages).catch(function(err){alert(err.message)});})});
+  }).catch(function(err){$("#msgRows").innerHTML='<tr><td colspan="5">'+esc(err.message)+"</td></tr>"});
+}
+if(token&&ready)showApp();
+})();
+</script>
+</body>
+</html>

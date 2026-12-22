@@ -1,7 +1,7 @@
 # Syeda Research Academy, Qatar Conferences
 
 Static site, no build step. Qatar based conferences only, free and paid, 14 verified listings.
-Live target: https://syeda-research-academy.vercel.app/
+Live target: https://syedaresearchacademy.vercel.app/
 
 ## 1. Create the GitHub repo and push
 
@@ -20,7 +20,7 @@ git push -u origin main
 
 1. Vercel Dashboard, Add New, Project.
 2. Import `ahmedrazaqureshii/syeda-research-academy`.
-3. Project name: `syeda-research-academy` so the domain becomes `syeda-research-academy.vercel.app`.
+3. Project name: `syeda-research-academy` so the domain becomes `syedaresearchacademy.vercel.app`.
 4. Framework preset: Other. No build command. Output directory: leave default (root).
 5. Deploy. Future pushes to `main` auto deploy.
 
@@ -46,7 +46,7 @@ with separate tables so the courses site data is untouched:
 
 ## 4. Admin dashboard
 
-Open `https://syeda-research-academy.vercel.app/admin/` (or `/dashboard/`, it redirects to admin).
+Open `https://syedaresearchacademy.vercel.app/admin/` (or `/dashboard/`, it redirects to admin).
 Log in with the Supabase admin email and password. Sections: Dashboard, Conferences,
 Pages, Media, Navigation, Site settings, SEO settings, Users, Messages, Analytics.
 Conference edits save to `conferences_qatar`, page and settings edits save to

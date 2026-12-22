@@ -4,4 +4,4 @@ Disallow: /admin/
 Disallow: /dashboard/
 Disallow: /api/
 
-Sitemap: https://syeda-research-academy.vercel.app/sitemap.xml
+Sitemap: https://syedaresearchacademy.vercel.app/sitemap.xml

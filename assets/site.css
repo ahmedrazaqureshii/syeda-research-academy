@@ -111,8 +111,8 @@ header.site .btn{order:5;margin-left:auto}}
 @media(max-width:640px){
 .burger{display:flex;order:2;margin-left:auto}
 header.site .btn{display:none}
-.explore{order:3}.searchbox{order:4}
-nav.main{display:none;position:absolute;top:calc(100% + 10px);left:0;right:0;background:#fff;border:1px solid #e2e4f2;border-radius:16px;box-shadow:0 18px 44px rgba(20,24,80,.16);padding:10px;z-index:70;flex-direction:column;align-items:stretch;gap:2px}
+.explore{order:3;flex:none}.searchbox{order:4;flex:1 1 0;min-width:0;padding:8px 14px}
+nav.main{display:none;position:absolute;top:62px;left:auto;right:0;width:min(320px,86vw);background:#fff;border:1px solid #e2e4f2;border-radius:16px;box-shadow:0 18px 44px rgba(20,24,80,.16);padding:10px;z-index:70;flex-direction:column;align-items:stretch;gap:2px}
 nav.main.open{display:flex}
 nav.main a{display:block;padding:12px 14px;border-radius:10px;font-weight:900;color:#21242c}
 nav.main a:hover{background:#f5f6ff;text-decoration:none}

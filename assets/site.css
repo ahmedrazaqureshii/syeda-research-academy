@@ -117,7 +117,7 @@ nav.main.open{display:flex}
 nav.main a{display:block;padding:12px 14px;border-radius:10px;font-weight:900;color:#21242c}
 nav.main a:hover{background:#f5f6ff;text-decoration:none}
 nav.main a.active{box-shadow:none;background:#f5f6ff}
-.brand{font-size:17px}.brand img{width:44px;height:44px}}
+.brand{font-size:17px}.brand img{width:44px;height:44px}.hero .btn{display:block;width:100%}}
 @media(max-width:860px){
 .hero{padding:40px 0}.hero-grid{grid-template-columns:1fr;gap:34px}.hero h1{font-size:42px}.hero p{font-size:18px}
 .hero-img img{height:320px}.grid{grid-template-columns:1fr 1fr}.lists{grid-template-columns:1fr;gap:40px}

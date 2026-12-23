@@ -152,3 +152,10 @@ nav.main a.active{box-shadow:inset 0 -2px 0 #21242c}
 .hrow .btn{white-space:nowrap;flex:none}
 .explore>button{white-space:nowrap}
 .brand{flex:none}
+
+/* Cards wider and shorter like before */
+.grid{grid-template-columns:repeat(3,1fr);gap:24px}
+.card .cover img{height:190px}
+.card h3{font-size:20px;line-height:1.3}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.grid{grid-template-columns:1fr}}

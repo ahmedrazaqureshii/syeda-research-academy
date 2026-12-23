@@ -124,3 +124,28 @@ nav.main a.active{box-shadow:none;background:#f5f6ff}
 .fgrid{grid-template-columns:1fr 1fr}.founder-grid{grid-template-columns:1fr;gap:32px}.founder-grid h1{font-size:40px}
 .page h1{font-size:40px}.browse h2,.sec h2{font-size:32px}}
 @media(max-width:540px){.grid{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr}.hero h1{font-size:36px}}
+
+/* Original preview look match 2026-12-23 */
+.wrap{max-width:1180px;padding:0 32px}
+.announce{margin:8px 12px 0;border-radius:10px;text-align:left;padding:12px 48px 12px 24px;display:flex;align-items:center;gap:12px;color:#2b2b8f}
+.announce:before{content:"i";flex:none;width:20px;height:20px;border:1.6px solid #2b2b8f;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;font-style:italic}
+.announce a{font-weight:700;text-decoration:underline;color:#2b2b8f;margin-left:4px}
+.announce button{top:50%;transform:translateY(-50%);right:18px;font-size:18px}
+.hrow{padding:10px 0;gap:18px;min-height:64px}
+.searchbox{flex:0 1 340px;height:44px;border:1px solid #cfd4ff;border-radius:8px;background:#f5f6ff;padding:0 14px}
+.searchbox input{font-size:15.5px;font-weight:700;color:#21242c}
+.searchbox input::placeholder{color:#3d4048;font-weight:700}
+.brand{gap:10px;font-size:21px;letter-spacing:-.01em}
+.brand img{width:38px;height:38px}
+nav.main{gap:22px}
+nav.main a.active{box-shadow:inset 0 -2px 0 #21242c}
+.btn.small{padding:12px 20px;min-height:48px}
+.hero{padding:64px 0 56px}
+.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:64px}
+.hero p{font-size:20px;line-height:1.55;color:#21242c;max-width:560px}
+.hero-img img{height:auto;aspect-ratio:16/10;border-radius:18px}
+.hero-img:before{content:"✦";width:auto;height:auto;background:none;opacity:1;color:#f2a7c3;font-size:34px;left:-14px;top:-22px;z-index:2;line-height:1}
+.hero-img:after{content:"";width:44px;height:30px;border-radius:50%;background:#69c98d;opacity:1;right:-14px;top:42%;bottom:auto;transform:none;z-index:2;box-shadow:-470px 205px 0 -7px #ffcf3f}
+.browse{padding:52px 0 64px}
+@media(max-width:900px){.wrap{padding:0 24px}.hero-grid{gap:40px}}
+@media(max-width:640px){.wrap{padding:0 16px}.announce{margin:8px 8px 0;padding:10px 42px 10px 14px}.hero{padding:40px 0 36px}.hero p{font-size:18px}.hero-img:after{box-shadow:-300px 150px 0 -7px #ffcf3f}}
